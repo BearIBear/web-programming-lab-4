@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проверка точек — ЛР №4</title>
+  <link rel="stylesheet" th:href="@{/assets/style.css}">
+  <script defer th:src="@{/assets/points.js}"></script>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>Веб-программирование · ЛР №4</h1>
+      <p>Замалин Михаил Константинович · P3207 · Вариант <span th:text="${variant}">не указан</span></p>
+      <nav aria-label="Навигация">
+        <a th:href="@{/}">Статистика</a>
+        <a class="active" th:href="@{/points}">Проверка точек</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="workspace">
+      <section class="card">
+        <h2>Проверка точки</h2>
+        <form id="point-form" method="post" th:action="@{/points}" th:data-graph-url="@{/points/graph}" novalidate>
+          <fieldset>
+            <legend>Координата X</legend>
+            <div class="x-options">
+              <label th:each="x : ${xValues}" class="x-option">
+                <input type="checkbox" name="x" th:value="${x}">
+                <span th:text="${x}"></span>
+              </label>
+            </div>
+          </fieldset>
+          <label for="y">Координата Y (-3; 3)</label>
+          <input id="y" name="y" type="text" inputmode="decimal" th:maxlength="${maxLength}" placeholder="Например, 0.5">
+          <fieldset>
+            <legend>Радиус R</legend>
+            <input id="radius" name="r" type="hidden" th:value="${selectedRadius}">
+            <div class="radius-options">
+              <button type="button" th:each="r : ${rValues}" class="radius-button"
+                      th:data-radius="${r}" th:text="${r}" aria-pressed="false"></button>
+            </div>
+          </fieldset>
+          <p id="message" class="error" role="alert" th:text="${error}"></p>
+          <button type="submit" id="check-button">Проверить</button>
+        </form>
+        <section id="last-result" class="last-result" th:if="${lastResult != null}">
+          <h3>Результат проверки</h3>
+          <p th:text="|X = ${lastResult.x}; Y = ${lastResult.y}; R = ${lastResult.r}|"></p>
+          <strong th:class="${lastResult.hit ? 'hit' : 'miss'}"
+                  th:text="${lastResult.hit ? 'Попадание' : 'Промах'}"></strong>
+        </section>
+      </section>
+
+      <section class="card graph-card">
+        <h2>Координатная плоскость</h2>
+        <canvas id="graph" width="420" height="420" th:data-limit="${graphLimit}"
+                aria-label="Координатная плоскость с областью и результатами проверок"></canvas>
+        <p id="graph-hint" class="hint">Выберите R и нажмите на график, чтобы проверить точку.</p>
+        <div class="legend"><span><i class="hit-dot"></i> Попадание</span><span><i class="miss-dot"></i> Промах</span></div>
+      </section>
+    </div>
+
+    <section class="card history-card">
+      <h2>История проверок</h2>
+      <div id="history" th:fragment="history" class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>X</th><th>Y</th><th>R</th><th>Результат</th></tr>
+          </thead>
+          <tbody>
+            <tr th:if="${#lists.isEmpty(results)}"><td colspan="4" class="hint">Проверок пока нет</td></tr>
+            <tr th:each="point : ${results}" th:data-x="${point.x}" th:data-y="${point.y}"
+                th:data-r="${point.r}" th:data-hit="${point.hit}">
+              <td th:text="${point.x}"></td>
+              <td th:text="${point.y}"></td>
+              <td th:text="${point.r}"></td>
+              <td th:class="${point.hit ? 'hit' : 'miss'}"
+                  th:text="${point.hit ? 'Попадание' : 'Промах'}"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

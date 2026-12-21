@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Статистика — ЛР №4</title>
+  <link rel="stylesheet" th:href="@{/assets/style.css}">
+  <script defer th:src="@{/assets/statistics.js}"></script>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>Веб-программирование · ЛР №4</h1>
+      <nav aria-label="Навигация">
+        <a class="active" th:href="@{/}">Статистика</a>
+        <a th:href="@{/points}">Проверка точек</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Общая статистика</h2>
+      <div class="statistics">
+        <div><span>Всего точек</span><strong th:text="${stats.total()}">0</strong></div>
+        <div><span>Попадания</span><strong class="hit" th:text="${stats.hits()}">0</strong></div>
+        <div><span>Промахи</span><strong class="miss" th:text="${stats.misses()}">0</strong></div>
+      </div>
+      <p class="clear-date">Последняя очистка (МСК): <strong th:text="${stats.lastCleared()}"></strong></p>
+      <button id="open-clear" type="button" class="danger">Очистить состояние</button>
+    </section>
+  </main>
+
+  <dialog id="clear-dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Очистить все точки?</h2>
+    <p>История проверок и общая статистика будут удалены у всех пользователей.</p>
+    <div class="dialog-actions">
+      <button id="cancel-clear" type="button" class="secondary" autofocus>Отмена</button>
+      <form method="post" th:action="@{/clear}">
+        <button type="submit" class="danger">Очистить</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,81 @@
+* { box-sizing: border-box; }
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #242333;
+  background: #f3f2f7;
+  --purple: #6445aa;
+  --border: #dfdce7;
+}
+body { margin: 0; }
+header { background: #563a98; color: white; }
+.header-content { max-width: 1040px; margin: auto; padding: 22px 24px 0; }
+h1 { margin: 0 0 8px; font-size: 23px; }
+header p { margin: 0 0 13px; font-size: 14px; color: #f0e9ff; }
+nav { display: flex; gap: 8px; }
+nav a {
+  color: #f0e9ff; text-decoration: none; padding: 12px 15px;
+  border-bottom: 3px solid transparent;
+}
+nav a:hover, nav a.active { color: #fff; border-color: #e6d9fc; background: #ffffff10; }
+main { max-width: 1040px; margin: 25px auto; padding: 0 24px; }
+.card { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 24px; }
+h2 { margin: 0 0 20px; font-size: 20px; }
+h3 { margin: 0 0 8px; font-size: 16px; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+fieldset { border: 0; padding: 0; margin: 0 0 21px; }
+legend, label[for="y"] { display: block; font-size: 14px; font-weight: bold; margin-bottom: 10px; }
+.x-options { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.x-option { display: flex; align-items: center; gap: 4px; padding: 7px 3px; cursor: pointer; }
+.x-option input { margin: 0; accent-color: var(--purple); }
+input[type="text"] {
+  display: block; width: 100%; padding: 10px 12px; font: inherit;
+  border: 1px solid #c9c4d6; border-radius: 5px; margin-bottom: 21px;
+}
+.radius-options { display: flex; gap: 8px; }
+button {
+  background: var(--purple); color: white; border: 1px solid transparent;
+  border-radius: 6px; padding: 11px 16px; font: inherit; font-weight: bold; cursor: pointer;
+}
+button:hover { filter: brightness(.92); }
+button:disabled { opacity: .6; cursor: wait; }
+.radius-button { flex: 1; background: #f6f3fb; color: #55348e; border-color: #d3c7e9; padding: 10px 0; }
+.radius-button[aria-pressed="true"] { background: var(--purple); color: white; }
+.error { color: #b32637; font-size: 14px; font-weight: bold; line-height: 1.4; margin: 0 0 13px; }
+.error:empty { display: none; }
+.last-result { margin-top: 20px; padding: 16px; background: #f7f5fb; border-radius: 6px; overflow-wrap: anywhere; }
+.last-result p { margin: 0 0 8px; }
+.graph-card h2 { margin-bottom: 8px; }
+canvas { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; cursor: crosshair; }
+.hint { color: #626173; font-size: 14px; line-height: 1.4; }
+.graph-card .hint { margin: 4px 0 10px; text-align: center; }
+.legend { display: flex; justify-content: center; gap: 18px; font-size: 13px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.hit-dot { background: #18864b; }
+.miss-dot { background: #c93849; }
+.history-card { margin-top: 20px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th, td { padding: 12px 10px; text-align: center; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+th { background: #f2eef9; font-size: 14px; }
+.hit { color: #137641; font-weight: bold; }
+.miss { color: #b72b3d; font-weight: bold; }
+.statistics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.statistics div { padding: 20px; border: 1px solid var(--border); border-radius: 7px; }
+.statistics span { display: block; color: #636070; margin-bottom: 12px; font-size: 14px; }
+.statistics strong { font-size: 32px; }
+.clear-date { margin: 24px 0; line-height: 1.5; }
+.danger { background: #b72b3d; }
+.secondary { color: #383345; background: #f0edf5; border-color: #d9d4e4; }
+dialog { width: min(440px, calc(100% - 32px)); padding: 24px; border: 0; border-radius: 10px; color: #242333; }
+dialog::backdrop { background: #22183780; }
+dialog p { color: #626173; line-height: 1.5; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+@media (max-width: 760px) {
+  .workspace { grid-template-columns: 1fr; }
+  .statistics { grid-template-columns: 1fr; gap: 10px; }
+  main { padding: 0 12px; }
+  .card { padding: 17px; }
+  .header-content { padding: 18px 12px 0; }
+  th, td { padding: 9px 5px; }
+}
