@@ -9,12 +9,11 @@ Spring Web MVC (без Spring Boot), Thymeleaf, Java 17, Maven, WildFly 35.0.1.F
 
 ## Запуск на Гелиосе
 
-Нужны JDK 17/21, Maven 3.9 и распакованный WildFly 35.0.1.Final.
+Для запуска готового WAR нужны Java 17/21 и распакованный WildFly 35.0.1.Final. Maven нужен только для пересборки. В корне репозитория находится протестированный `lab4.war`.
 
 ```sh
 git clone https://github.com/BearIBear/web-programming-lab-4.git
 cd web-programming-lab-4
-mvn clean package
 env JBOSS_HOME="$HOME/wildfly-35.0.1.Final" LAB4_VARIANT="НОМЕР_ВАРИАНТА" sh start-wildfly.sh PORTBASE
 ```
 
@@ -51,7 +50,7 @@ Copy-Item target\lab4.war "$env:JBOSS_HOME\standalone\deployments\"
 & "$env:JBOSS_HOME\bin\standalone.bat" -b 0.0.0.0 -bmanagement=127.0.0.1 "-Dlab4.variant=НОМЕР_ВАРИАНТА"
 ```
 
-Адрес при стандартных портах: http://localhost:8080/lab4/. Если путь другой, исправь JBOSS_HOME. Останови предыдущий экземпляр WildFly перед запуском. WAR после сборки находится в `target/lab4.war`.
+Если не нужно пересобирать проект, можно скопировать готовый `lab4.war` вместо `target/lab4.war`. Адрес при стандартных портах: http://localhost:8080/lab4/. Если путь другой, исправь JBOSS_HOME. Останови предыдущий экземпляр WildFly перед запуском. WAR после сборки находится в `target/lab4.war`.
 
 ## Архитектура
 
@@ -91,5 +90,7 @@ Copy-Item target\lab4.war "$env:JBOSS_HOME\standalone\deployments\"
 ```sh
 mvn test
 ```
+
+Чтобы проверить HTTP-маршруты, на отдельном тестовом экземпляре после запуска выполни `LAB4_HTTP_PORT=18237 python3 scripts/check-http.py` (подставь фактический HTTP-порт). Внимание: сценарий удаляет все точки.
 
 20 модульных тестов покрывают геометрию, границы, валидацию и историю. Проверены HTTP-запросы к запущенному WildFly: обе страницы, статические ресурсы, PRG, ответ 400 на ошибку, HTML-фрагмент для клика, общая статистика, очистка через POST. В браузере следует дополнительно проверить клики по Canvas и диалог подтверждения.
