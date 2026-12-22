@@ -71,7 +71,7 @@ public class LabController {
         model.addAttribute("rValues", PointInput.R_VALUES);
         model.addAttribute("graphLimit", PointInput.GRAPH_LIMIT);
         model.addAttribute("maxLength", PointInput.MAX_LENGTH);
-        model.addAttribute("variant", System.getProperty("lab4.variant", "не указан"));
+        model.addAttribute("variant", System.getProperty("lab4.variant", "566641"));
 
         PointResult last = (PointResult) model.getAttribute("lastResult");
         if (last == null && !snapshot.results().isEmpty()) {

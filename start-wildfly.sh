@@ -1,9 +1,9 @@
 #!/bin/sh
 set -eu
 
-portbase=${1:-}
+portbase=${1:-18237}
 case "$portbase" in
-    ''|0*|*[!0-9]*) echo "Использование: sh start-wildfly.sh PORTBASE" >&2; exit 1 ;;
+    ''|0*|*[!0-9]*) echo "Использование: sh start-wildfly.sh [PORTBASE]" >&2; exit 1 ;;
 esac
 if [ "${#portbase}" -gt 5 ] || [ "$portbase" -lt 1024 ] || [ "$portbase" -gt 65528 ]; then
     echo "PORTBASE должен быть от 1024 до 65528" >&2
@@ -57,4 +57,4 @@ exec "$JBOSS_HOME/bin/standalone.sh" -b 0.0.0.0 -bmanagement=127.0.0.1 \
     -Dlab4.txn.status.port="${WILDFLY_TX_STATUS_PORT:-$((portbase + 4))}" \
     -Djboss.ajp.port="${WILDFLY_AJP_PORT:-$((portbase + 5))}" \
     -Djboss.management.https.port="${WILDFLY_MANAGEMENT_HTTPS_PORT:-$((portbase + 6))}" \
-    -Dlab4.variant="${LAB4_VARIANT:-не указан}"
+    -Dlab4.variant="${LAB4_VARIANT:-566641}"

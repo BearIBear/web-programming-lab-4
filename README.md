@@ -1,6 +1,6 @@
 # Веб-программирование. Лабораторная работа №4
 
-Замалин Михаил Константинович, P3207
+Замалин Михаил Константинович, P3207, вариант 566641
 
 - [Отчёт по лабораторной работе](Web_Lab_4_Zamalin.pdf)
 - [Подготовка к защите](Defense.md)
@@ -14,18 +14,18 @@ Spring Web MVC (без Spring Boot), Thymeleaf, Java 17, Maven, WildFly 35.0.1.F
 ```sh
 git clone https://github.com/BearIBear/web-programming-lab-4.git
 cd web-programming-lab-4
-env JBOSS_HOME="$HOME/wildfly-35.0.1.Final" LAB4_VARIANT="НОМЕР_ВАРИАНТА" sh start-wildfly.sh PORTBASE
+env JBOSS_HOME="$HOME/wildfly-35.0.1.Final" sh start-wildfly.sh 18237
 ```
 
-Подставь фактические номер варианта, portbase и путь к WildFly. Номер варианта не указан в присланном задании, поэтому вынесен в настройку. После запуска адрес на Гелиосе: `http://localhost:PORTBASE/lab4/`.
+Вариант 566641 и тестовый portbase 18237 заданы по умолчанию. Если на Гелиосе выделен другой порт, передай его первым аргументом. Укажи фактический путь к WildFly. После запуска адрес на Гелиосе: `http://localhost:18237/lab4/`.
 
 Если сайт с Гелиоса недоступен напрямую, в отдельном терминале PowerShell на компьютере создай туннель:
 
 ```powershell
-ssh -N -L 8080:127.0.0.1:PORTBASE helios1
+ssh -N -L 8080:127.0.0.1:18237 helios1
 ```
 
-Открой http://localhost:8080/lab4/ (если 8080 занят, выбери другой локальный порт). В команде SSH заменяется именно правый PORTBASE.
+Открой http://localhost:8080/lab4/ (если 8080 занят, выбери другой локальный порт). Если используешь другой portbase, замени правый порт 18237 в команде SSH.
 
 Скрипт каждый раз создаёт собственную папку `.wildfly/run.*` с чистой конфигурацией standalone и единственным WAR. Не запускай второй экземпляр на тех же портах. Журнал находится в `.wildfly/run.*/log/server.log`. После остановки старые папки запусков можно удалить вручную. История хранится в памяти и после перезапуска теряется.
 
@@ -47,7 +47,7 @@ ssh -N -L 8080:127.0.0.1:PORTBASE helios1
 mvn clean package
 $env:JBOSS_HOME = 'C:\WildFly\wildfly-35.0.1.Final'
 Copy-Item target\lab4.war "$env:JBOSS_HOME\standalone\deployments\"
-& "$env:JBOSS_HOME\bin\standalone.bat" -b 0.0.0.0 -bmanagement=127.0.0.1 "-Dlab4.variant=НОМЕР_ВАРИАНТА"
+& "$env:JBOSS_HOME\bin\standalone.bat" -b 0.0.0.0 -bmanagement=127.0.0.1 "-Dlab4.variant=566641"
 ```
 
 Если не нужно пересобирать проект, можно скопировать готовый `lab4.war` вместо `target/lab4.war`. Адрес при стандартных портах: http://localhost:8080/lab4/. Если путь другой, исправь JBOSS_HOME. Останови предыдущий экземпляр WildFly перед запуском. WAR после сборки находится в `target/lab4.war`.
