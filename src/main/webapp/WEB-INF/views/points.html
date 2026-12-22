@@ -22,10 +22,10 @@
   <main>
     <div class="workspace">
       <section class="card">
-        <h2>Проверка точки</h2>
+        <h2>Проверка точек</h2>
         <form id="point-form" method="post" th:action="@{/points}" th:data-graph-url="@{/points/graph}" novalidate>
           <fieldset>
-            <legend>Координата X</legend>
+            <legend>Координата X (можно выбрать несколько)</legend>
             <div class="x-options">
               <label th:each="x : ${xValues}" class="x-option">
                 <input type="checkbox" name="x" th:value="${x}">
@@ -46,11 +46,13 @@
           <p id="message" class="error" role="alert" th:text="${error}"></p>
           <button type="submit" id="check-button">Проверить</button>
         </form>
-        <section id="last-result" class="last-result" th:if="${lastResult != null}">
-          <h3>Результат проверки</h3>
-          <p th:text="|X = ${lastResult.x}; Y = ${lastResult.y}; R = ${lastResult.r}|"></p>
-          <strong th:class="${lastResult.hit ? 'hit' : 'miss'}"
-                  th:text="${lastResult.hit ? 'Попадание' : 'Промах'}"></strong>
+        <section id="last-result" class="last-result" th:if="${lastResults != null}">
+          <h3>Результаты проверки</h3>
+          <div th:each="point : ${lastResults}">
+            <p th:text="|X = ${point.x}; Y = ${point.y}; R = ${point.r}|"></p>
+            <strong th:class="${point.hit ? 'hit' : 'miss'}"
+                    th:text="${point.hit ? 'Попадание' : 'Промах'}"></strong>
+          </div>
         </section>
       </section>
 

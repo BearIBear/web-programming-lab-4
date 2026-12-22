@@ -43,6 +43,7 @@ button:disabled { opacity: .6; cursor: wait; }
 .error { color: #b32637; font-size: 14px; font-weight: bold; line-height: 1.4; margin: 0 0 13px; }
 .error:empty { display: none; }
 .last-result { margin-top: 20px; padding: 16px; background: #f7f5fb; border-radius: 6px; overflow-wrap: anywhere; }
+.last-result > div + div { margin-top: 12px; }
 .last-result p { margin: 0 0 8px; }
 .graph-card h2 { margin-bottom: 8px; }
 canvas { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; cursor: crosshair; }

@@ -15,11 +15,20 @@ public class HistoryBean {
     private LocalDateTime lastCleared;
 
     public PointResult add(PointInput point) {
-        PointResult result = new PointResult(point);
+        return addAll(List.of(point)).get(0);
+    }
+
+    public List<PointResult> addAll(List<PointInput> points) {
+        List<PointResult> batch = new ArrayList<>();
+        for (PointInput point : points) {
+            batch.add(new PointResult(point));
+        }
+
+        // сохраняем все X из одной формы вместе
         lock.lock();
         try {
-            results.add(0, result);
-            return result;
+            results.addAll(0, batch);
+            return List.copyOf(batch);
         } finally {
             lock.unlock();
         }

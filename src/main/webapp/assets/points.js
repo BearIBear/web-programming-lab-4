@@ -11,16 +11,9 @@ const center = canvas.width / 2;
 const step = center / limit;
 let checking = false;
 
-for (const option of xOptions) {
-  option.addEventListener("change", () => {
-    // в одной проверке используется только одна координата X
-    if (option.checked) {
-      for (const other of xOptions) {
-        if (other !== option) other.checked = false;
-      }
-    }
-  });
-}
+form.addEventListener("input", () => {
+  message.textContent = "";
+});
 
 function updateRadiusButtons() {
   for (const button of radiusButtons) {
@@ -49,8 +42,8 @@ form.addEventListener("submit", (event) => {
 
   let error = "";
   const y = yInput.value.trim().replace(",", ".");
-  if (xOptions.filter(option => option.checked).length !== 1) {
-    error = "Выберите X";
+  if (!xOptions.some(option => option.checked)) {
+    error = "Выберите хотя бы одно значение X";
   } else if (yInput.value.length > yInput.maxLength || !/^-?[0-9]+(\.[0-9]+)?$/.test(y)) {
     error = "Введите десятичное число Y";
   // проверяем целую часть, чтобы 2.999... не округлилось до 3

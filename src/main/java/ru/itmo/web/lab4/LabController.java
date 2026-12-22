@@ -1,6 +1,7 @@
 package ru.itmo.web.lab4;
 
 import jakarta.servlet.http.HttpServletResponse;
+import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -41,8 +42,10 @@ public class LabController {
     public String check(@RequestParam MultiValueMap<String, String> parameters, Model model,
                         HttpServletResponse response, RedirectAttributes redirect) {
         try {
-            PointResult result = history.add(PointInput.read(parameters, false));
-            redirect.addFlashAttribute("lastResult", result);
+            List<PointInput> points = PointInput.readForm(parameters);
+            List<PointResult> results = history.addAll(points);
+            redirect.addFlashAttribute("lastResults", results);
+            redirect.addFlashAttribute("selectedRadius", results.get(0).getR());
             return "redirect:/points";
         } catch (IllegalArgumentException e) {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
@@ -55,7 +58,7 @@ public class LabController {
     @PostMapping("/points/graph")
     public String checkGraph(@RequestParam MultiValueMap<String, String> parameters, Model model) {
         try {
-            history.add(PointInput.read(parameters, true));
+            history.add(PointInput.readGraph(parameters));
         } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
         }
@@ -73,10 +76,9 @@ public class LabController {
         model.addAttribute("maxLength", PointInput.MAX_LENGTH);
         model.addAttribute("variant", System.getProperty("lab4.variant", "566641"));
 
-        PointResult last = (PointResult) model.getAttribute("lastResult");
-        if (last == null && !snapshot.results().isEmpty()) {
-            last = snapshot.results().get(0);
+        if (!model.containsAttribute("selectedRadius")) {
+            PointResult last = snapshot.results().isEmpty() ? null : snapshot.results().get(0);
+            model.addAttribute("selectedRadius", last == null ? "" : last.getR());
         }
-        model.addAttribute("selectedRadius", last == null ? "" : last.getR());
     }
 }
